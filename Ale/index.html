@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Ale ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(to bottom, #fff5f5, #ffe6e6);
+            color: #d46a6a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff6b8b;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-heart {
+            font-size: 2rem;
+            color: #ff6b8b;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .love-letter {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.2);
+            position: relative;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .love-letter::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6b8b"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+        
+        .images-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .cute-image {
+            width: 150px;
+            height: 150px;
+            margin: 10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ffcce0, #ff9ebb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .cute-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cute-image:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            margin-top: 20px;
+            color: #ff6b8b;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px 20px;
+            background: linear-gradient(45deg, #ff6b8b, #ff9ebb);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+        }
+        
+        .download-btn i {
+            margin-right: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+        /* Corazones flotantes */
+        .heart {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        .heart::before, .heart::after {
+            content: "";
+            background-color: #ffcce0;
+            position: absolute;
+            width: 20px;
+            height: 32px;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            transform: rotate(45deg);
+            left: 10px;
+        }
+        
+        .heart::after {
+            transform: rotate(-45deg);
+            right: 10px;
+        }
+        
+        /* Animaciones */
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .love-letter {
+                padding: 20px;
+                font-size: 1rem;
+            }
+            
+            .cute-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Para mi Ale ❤️</h1>
+            <div class="header-heart">🌹</div>
+        </header>
+        
+        <div class="love-letter">
+            <p>Tu a mis ojos eres la niña más linda del mundo, a mis ojos eres la más perfecta, eres la niña que me robó el corazón, la niña que me hace sonreír cuando me envía un mensaje, la niña por la que me emociono por llegar a mi casa, eres la nena más hermosa del mundo y lo digo enserio.</p>
+            
+            <p>Eres tan bella que ver tu carita de noche es como ver la luna y las estrellas en una noche tan hermosa como tú, tu sonrisa, tus labios, tu boquita, todo me cautiva de ti.</p>
+            
+            <p>Eres tan perfecta que cualquier niña o modelo se te queda corta, tus ojitos me enamoran, tus ojitos son como 2 diamantes preciosos que tengo que cuidar, tu boquita es tan linda como para querer besarte siempre que la veo.</p>
+            
+            <p>Tu pelo es tan lindo que lo acariciaría sin parar todo el día, es que eres tan perfecta que no podría poner todo en palabras para expresar como te veo.</p>
+            
+            <p>Para mí, mi mundo gira alrededor de ti, para mí, eres la única niña que siempre me sacará sonrisas y una felicidad cada vez que hablamos.</p>
+            
+            <p class="signature">Te amo, Ale</p>
+        </div>
+        
+        <div class="images-container">
+            <div class="cute-image">
+                <img src="https://ih1.redbubble.net/image.4945819502.3346/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.u4.jpg" alt="Osito blanco y rosa">
+            </div>
+            <div class="cute-image">
+                <img src="https://scontent.fbaq8-1.fna.fbcdn.net/v/t1.15752-9/541007699_666677093113412_5789596560941717920_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=0024fc&_nc_ohc=JrBxSK2bu9AQ7kNvwH27cWX&_nc_oc=AdnXt_nw5yx5f09tu8Hqy8Jn22lYI63oIS46eEYX-mjeTt0OAgBAbuA8hglQsgM45qw&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent.fbaq8-1.fna&oh=03_Q7cD3QEuQyMH5HSadMvZzshVQqVW_XW6rYVBfsKZ9q_H_XCuwQ&oe=68E45AEF" alt="Corazón blanco y rosa">
+            </div>
+            <div class="cute-image">
+                <img src="https://ih1.redbubble.net/image.5430375737.2202/st,small,507x507-pad,600x600,f8f8f8.u2.jpg" alt="Osito con corazón">
+            </div>
+        </div>
+    
+
+        <button class="download-btn" id="downloadBtn"> 
+          <a href="Para mi ale.pdf" download="Con Amor"  
+         <i class="fas fa-download"></i> DESCARGA 
+
+    <script>
+        // Crear corazones flotantes
+        function createHearts() {
+            const colors = ['#ffcce0', '#ff9ebb', '#ff6b8b', '#ffb8d9'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 20 + 10;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                
+                // Color aleatorio
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Posición inicial aleatoria
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = '100vh';
+                
+                // Animación
+                heart.style.animation = `float ${Math.random() * 6 + 4}s linear forwards`;
+                
+                document.body.appendChild(heart);
+                
+                // Eliminar el corazón después de la animación
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 300);
+        }
+        
+        // Función para el botón de descarga (simulada)
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            alert('Antes que lo veas, quiero que sepas que te amo con toda mi alma mi cielo, dale donde dice "Aceptar".');
+            // Aquí iría el código real para descargar el PDF
+            
+            // window.location.href = 'ruta/al/archivo.pdf';
+        });
+        
+        // Iniciar cuando la página cargue
+        window.onload = createHearts;
+    </script>
+</body>
+</html>
